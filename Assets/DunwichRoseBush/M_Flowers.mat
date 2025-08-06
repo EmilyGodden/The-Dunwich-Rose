@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Flowers
+  m_Shader: {fileID: -6465566751694194690, guid: 7c378740964348747b987b09dd8e07de, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Alpha:
+        m_Texture: {fileID: 2800000, guid: 862b1916f9a5b97489b136c16fd3676e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BaseColor:
+        m_Texture: {fileID: 2800000, guid: 6e60833eff54aa04c86782d813b1bb6a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Noise:
+        m_Texture: {fileID: 2800000, guid: ccf8bf9d1ca07aa45b24980e9b4463b1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Roughness:
+        m_Texture: {fileID: 2800000, guid: 1bcec39588aff874f968dc1c3c01373e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SampleTexture2DLOD_004f0ef2f68b41a7ab16b3cc8c5f21ac_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: 53a29daaa4066144aa9f98b62e44cfa4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AlphaCutoff: 0.781
+    - _BUILTIN_QueueControl: 0
+    - _BUILTIN_QueueOffset: 0
+    - _DistanceFactor: 100
+    - _Hue: 0.5
+    - _Motion: 1
+    - _NoiseScale: 1
+    - _Noise_Distance_From_Center_Factor: 1
+    - _Noise_Scroll_Rate: 1
+    - _Noise_Scroll_U_Factor: 1
+    - _Noise_Scroll_Y_Factor: 1
+    - _Rate: 0.01
+    - _Saturation: 2
+    - _Scroll_X_Direction: 1
+    - _Scroll_Y_Factor: 1
+    - _Value: 1
+    - _X_Strength: 1
+    - _Z_Strength: 1
+    m_Colors:
+    - _Center: {r: 0, g: 0, b: 0, a: 0}
+    - _NoiseDirectionalStrength: {r: 1, g: 1, b: 0, a: 0}
+    - _Noise_Center: {r: 0, g: 0, b: 0, a: 0}
+    - _Noise_Directional_Strength: {r: 1, g: 1, b: 0, a: 0}
+    - _Noise_Remap: {r: -0.001, g: 0.001, b: 0, a: 0}
+    - _Noise_remap: {r: -0.002, g: 0.002, b: 0, a: 0}
+  m_BuildTextureStacks: []
+--- !u!114 &2092507532599482352
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 639247ca83abc874e893eb93af2b5e44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 0

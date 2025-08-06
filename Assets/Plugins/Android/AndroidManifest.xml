@@ -1,0 +1,51 @@
+// TouchMe WebSocket MIDI bridge
+const midi = require('midi');
+const WebSocket = require('ws');
+
+// Create MIDI input
+const input = new midi.Input();
+
+// List available MIDI ports
+const portCount = input.getPortCount();
+console.log('Available MIDI ports:');
+for (let i = 0; i < portCount; i++) {
+  console.log(`${i}: ${input.getPortName(i)}`);
+}
+
+// Try to find the TouchMe port
+let touchMePortIndex = -1;
+for (let i = 0; i < portCount; i++) {
+  if (input.getPortName(i).toLowerCase().includes("touchme")) {
+    touchMePortIndex = i;
+    break;
+  }
+}
+
+// Use TouchMe if found, or default to first
+if (touchMePortIndex === -1) {
+  console.log("TouchMe not found. Using MIDI port 0.");
+  input.openPort(0);
+} else {
+  console.log("TouchMe found. Opening:", input.getPortName(touchMePortIndex));
+  input.openPort(touchMePortIndex);
+}
+
+// WebSocket server on port 8080
+const wss = new WebSocket.Server({ port: 8080 });
+console.log("WebSocket server started at ws://localhost:8080");
+
+// Send MIDI messages to all WebSocket clients
+input.on('message', (deltaTime, message) => {
+  const [status, data1, data2] = message;
+
+  // Only forward Note On (144) and Note Off (128) messages
+  if (status === 144 || status === 128) {
+    const midiMessage = { status, data1, data2 };
+    wss.clients.forEach((client) => {
+      if (client.readyState === WebSocket.OPEN) {
+        client.send(JSON.stringify(midiMessage));
+      }
+    });
+    console.log("MIDI →", midiMessage);
+  }
+});
